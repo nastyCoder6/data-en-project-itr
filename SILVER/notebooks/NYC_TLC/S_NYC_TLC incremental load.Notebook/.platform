@@ -1,11 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "DataPipeline",
-    "displayName": "Data Cleaning"
+    "type": "Notebook",
+    "displayName": "S_NYC_TLC incremental load",
+    "description": "New notebook"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "f3a765c8-c142-8479-49df-69d21a111f26"
+    "logicalId": "4059949b-7d7c-8299-45fa-b76420503dd8"
   }
 }

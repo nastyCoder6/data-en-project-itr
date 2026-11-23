@@ -1,6 +1,6 @@
 [StagingDefinition = [Kind = "FastCopy"]]
 section Section1;
-shared api_key = "43f27a6543ffeeb2c6141bd3bff36db2935ab39016d02d8af4c9c11a4e3778c0" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text];
+shared api_key = "435637ea5ef21e4c477fac098d8c7fc540f6dc5338ab3fa89f50599cddca634c" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text];
 shared sensor_id = "671" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text];
 shared fetchHourlyData_DataDestination = let
   Pattern = Lakehouse.Contents([HierarchicalNavigation = true, EnableVorder = true, OutputMetadataRefresh = true, CreateNavigationProperties = false, EnableFolding = false]),

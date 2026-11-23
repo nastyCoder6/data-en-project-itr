@@ -74,7 +74,7 @@
         "name": "yellow_cabs_load",
         "dependsOn": [
           {
-            "activity": "Set variable1",
+            "activity": "file_name",
             "dependencyConditions": [
               "Succeeded"
             ]
@@ -90,6 +90,20 @@
             "new_file_name": {
               "value": {
                 "value": "@variables('newFileName')",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "start_date": {
+              "value": {
+                "value": "@variables('startDate')",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "end_date": {
+              "value": {
+                "value": "@variables('endDate')",
                 "type": "Expression"
               },
               "type": "string"
@@ -113,6 +127,18 @@
             "dependencyConditions": [
               "Succeeded"
             ]
+          },
+          {
+            "activity": "startDate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "endDate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
           }
         ]
       },
@@ -129,12 +155,64 @@
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Set variable1",
+        "name": "file_name",
         "dependsOn": []
+      },
+      {
+        "type": "SetVariable",
+        "typeProperties": {
+          "variableName": "startDate",
+          "value": {
+            "value": "@startOfMonth(variables('newFileName'))",
+            "type": "Expression"
+          }
+        },
+        "policy": {
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "startDate",
+        "dependsOn": [
+          {
+            "activity": "file_name",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SetVariable",
+        "typeProperties": {
+          "variableName": "endDate",
+          "value": {
+            "value": "@startOfMonth(subtractFromTime(variables('newFileName'), -1, 'Month'))",
+            "type": "Expression"
+          }
+        },
+        "policy": {
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "endDate",
+        "dependsOn": [
+          {
+            "activity": "file_name",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
       }
     ],
     "variables": {
       "newFileName": {
+        "type": "String"
+      },
+      "startDate": {
+        "type": "String"
+      },
+      "endDate": {
         "type": "String"
       }
     }

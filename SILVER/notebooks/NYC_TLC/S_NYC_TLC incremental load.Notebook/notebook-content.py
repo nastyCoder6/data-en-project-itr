@@ -26,6 +26,8 @@
 # PARAMETERS CELL ********************
 
 new_file_name = "placeholder"
+start_date = "2026-08-01T00:00:00Z"
+end_date = "2026-08-02T00:00:00Z"
 
 # METADATA ********************
 
@@ -191,7 +193,10 @@ df_final = (df_dedup.withColumn("trip_dur_minutes", sf.round((sf.col("tpep_dropo
 
 # CELL ********************
 
-df_final.write.format("delta").mode("append").saveAsTable("S_Lakehouse.NYC_TLC.taxi_clean")
+df_final.write.format("delta") \
+    .mode("overwrite") \
+    .option("replaceWhere", f"tpep_pickup_datetime >= '{start_date}' AND tpep_pickup_datetime < '{end_date}'") \
+    .saveAsTable("S_Lakehouse.NYC_TLC.taxi_clean")
 
 # METADATA ********************
 

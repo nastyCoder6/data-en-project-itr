@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "DataPipeline",
-    "displayName": "NYC_TAXI_Historic"
+    "type": "Notebook",
+    "displayName": "S_NYC_TLC initial backfill"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "2ae0a5d5-1895-886c-4705-1da03ac6e89b"
+    "logicalId": "e80ad03c-eb8a-a8d4-408c-d90632be69d0"
   }
 }

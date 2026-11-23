@@ -25,6 +25,8 @@
 
 # CELL ********************
 
+from pyspark.sql.types import *
+import pyspark.sql.functions as sf
 
 # METADATA ********************
 
@@ -36,7 +38,44 @@
 # CELL ********************
 
 df = spark.sql("SELECT * FROM B_Lakehouse.dbo.WB_USGDP_raw")
-display(df)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+df = df.select(
+    sf.col("countryiso3code").cast(CharType(3)).alias("country_code"),
+    sf.col("date").alias("date_year").cast(IntegerType()),
+    sf.col("value").alias("gdp_usd").cast(LongType()),
+
+    )
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+df = df.dropDuplicates()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+df.write.format("delta").mode("overwrite").saveAsTable("S_Lakehouse.WB.wb_clean")
 
 # METADATA ********************
 

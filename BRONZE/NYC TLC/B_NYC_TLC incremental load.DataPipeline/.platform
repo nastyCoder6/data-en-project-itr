@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Dataflow",
-    "displayName": "OpenAQ_monthly"
+    "type": "DataPipeline",
+    "displayName": "B_NYC_TLC incremental load"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "e7ad4d33-3c4a-a70a-4817-30861123c8a6"
+    "logicalId": "e9e53d2b-42a0-b22f-4bdc-153b35a1bf98"
   }
 }
