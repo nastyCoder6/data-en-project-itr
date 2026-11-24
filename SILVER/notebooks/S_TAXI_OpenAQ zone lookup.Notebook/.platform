@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "S_TAXI_OpenAQ zone lookup"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "612bbab5-caff-acfa-4c38-78395bb66336"
+  }
+}

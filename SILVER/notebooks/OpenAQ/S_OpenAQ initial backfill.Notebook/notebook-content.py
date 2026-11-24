@@ -62,7 +62,7 @@ df_clean = df.dropDuplicates().dropna()
 df_stand = df_clean.select("sensorID", "value", "hasFlags", "name", "units", "timeFrom") \
     .withColumn("sensorId", sf.col("sensorID").cast(IntegerType())) \
     .withColumn("timeLocal", sf.from_utc_timestamp(sf.col("timeFrom"), "America/New_York")) \
-    .withColumn("date_key", sf.date_format(sf.col("timeLocal"), "yyyyMMdd")) \
+    .withColumn("date_key", sf.date_format(sf.col("timeLocal"), "yyyyMMdd").cast(IntegerType())) \
     .withColumn("measure_hour", sf.hour(sf.col("timeLocal"))) \
     .withColumn("measure_date", sf.to_date(sf.col("timeLocal"))) \
      .withColumn("part_of_day", 

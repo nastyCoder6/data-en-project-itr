@@ -197,8 +197,30 @@ df_dedup = df_sanitized.dropDuplicates()
 
 # CELL ********************
 
+money_cols = [
+    "fare_amount",
+    "extra",
+    "mta_tax",
+    "tip_amount",
+    "tolls_amount",
+    "improvement_surcharge",
+    "total_amount",
+    "congestion_surcharge",
+    "airport_fee",
+    "cbd_congestion_fee",
+]
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 df_final = (df_dedup.withColumn("trip_dur_minutes", sf.round((sf.col("tpep_dropoff_datetime") - sf.col("tpep_pickup_datetime")).cast("long")/60, 2))
-            .withColumn("date_key", sf.date_format(sf.col("tpep_pickup_datetime"), "yyyyMMdd"))
+            .withColumn("date_key", sf.date_format(sf.col("tpep_pickup_datetime"), "yyyyMMdd").cast(IntegerType()))
             .withColumn("pickup_date", sf.to_date(sf.col("tpep_pickup_datetime")))
             .withColumn("pickup_year", sf.year(sf.col("tpep_pickup_datetime")))
             .withColumn("pickup_hour", sf.hour(sf.col("tpep_pickup_datetime")))
@@ -207,6 +229,13 @@ df_final = (df_dedup.withColumn("trip_dur_minutes", sf.round((sf.col("tpep_dropo
                   .when(sf.col("pickup_hour").between(12,16), "Afternoon")
                   .when(sf.col("pickup_hour").between(17,20), "Evening")
                   .otherwise("Night"))
+            .withColumn("VendorID", sf.col("VendorID").cast(IntegerType()))
+            .withColumn("passenger_count", sf.col("passenger_count").cast(IntegerType()))
+            .withColumn("RatecodeID", sf.col("RatecodeID").cast(IntegerType()))
+            .withColumn("PULocationID", sf.col("PULocationID").cast(IntegerType()))
+            .withColumn("DOLocationID", sf.col("DOLocationID").cast(IntegerType()))
+            .withColumn("payment_type", sf.col("payment_type").cast(IntegerType()))
+            .withColumns({c: sf.col(c).cast(DecimalType(18, 2)) for c in money_cols})
         )
 
 # METADATA ********************

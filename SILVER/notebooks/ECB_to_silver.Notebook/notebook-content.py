@@ -64,10 +64,10 @@ df = df.dropDuplicates()
 # CELL ********************
 
 df_clean = df.select(
-    sf.col("CURRENCY").alias("currency").cast(CharType(3)), 
-    sf.col("CURRENCY_DENOM").alias("currency_denom").cast(CharType(3)),
+    sf.col("CURRENCY").alias("currency"), 
+    sf.col("CURRENCY_DENOM").alias("currency_denom"),
     sf.to_date(sf.col("TIME_PERIOD")).alias("date"),
-    sf.col("OBS_VALUE").alias("currency_rate").cast(DecimalType(7,4)), 
+    sf.col("OBS_VALUE").alias("currency_rate").cast(DecimalType(16,6)), 
     sf.col("OBS_STATUS"),
    )
 
@@ -130,7 +130,7 @@ df_windowed = merged.withColumn("currency_rate", sf.last(sf.col("currency_rate")
 
 # CELL ********************
 
-df_final = df_windowed.withColumn("date_key", sf.date_format(sf.col("date"), "yyyyMMdd")).select("date","currency", "currency_denom", "currency_rate", "date_key", "carried_forward")
+df_final = df_windowed.withColumn("date_key", sf.date_format(sf.col("date"), "yyyyMMdd").cast(IntegerType())).select("date","currency", "currency_denom", "currency_rate", "date_key", "carried_forward")
 
 # METADATA ********************
 

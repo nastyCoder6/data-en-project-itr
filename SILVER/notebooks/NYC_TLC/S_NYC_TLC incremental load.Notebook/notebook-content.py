@@ -52,26 +52,26 @@ from pyspark.sql import functions as sf
 
 taxi_file_path = "Files/NYC_TLC/yellow_cabs/"
 schema = StructType(
-    [StructField('VendorID', LongType(), True), 
+    [StructField('VendorID', IntegerType(), True), 
     StructField('tpep_pickup_datetime', TimestampType(), True), 
     StructField('tpep_dropoff_datetime', TimestampType(), True), 
-    StructField('passenger_count', DoubleType(), True), 
+    StructField('passenger_count', IntegerType(), True), 
     StructField('trip_distance', DoubleType(), True), 
-    StructField('RatecodeID', LongType(), True), 
+    StructField('RatecodeID', IntegerType(), True), 
     StructField('store_and_fwd_flag', StringType(), True), 
-    StructField('PULocationID', LongType(), True), 
-    StructField('DOLocationID', LongType(), True), 
-    StructField('payment_type', LongType(), True), 
-    StructField('fare_amount', DoubleType(), True), 
-    StructField('extra', DoubleType(), True), 
-    StructField('mta_tax', DoubleType(), True), 
-    StructField('tip_amount', DoubleType(), True), 
-    StructField('tolls_amount', DoubleType(), True), 
-    StructField('improvement_surcharge', DoubleType(), True), 
-    StructField('total_amount', DoubleType(), True), 
-    StructField('congestion_surcharge', DoubleType(), True), 
-    StructField('airport_fee', DoubleType(), True), 
-    StructField('cbd_congestion_fee', DoubleType(), True)])
+    StructField('PULocationID', IntegerType(), True), 
+    StructField('DOLocationID', LIntegerType(), True), 
+    StructField('payment_type', IntegerType(), True), 
+    StructField('fare_amount', DecimalType(18, 2), True), 
+    StructField('extra', DecimalType(18, 2), True), 
+    StructField('mta_tax', DecimalType(18, 2), True), 
+    StructField('tip_amount', DecimalType(18, 2), True), 
+    StructField('tolls_amount', DecimalType(18, 2), True), 
+    StructField('improvement_surcharge', DecimalType(18, 2), True), 
+    StructField('total_amount', DecimalType(18, 2), True), 
+    StructField('congestion_surcharge', DecimalType(18, 2), True), 
+    StructField('airport_fee', DecimalType(18, 2), True), 
+    StructField('cbd_congestion_fee', DecimalType(18, 2), True)])
 
 
 # METADATA ********************
@@ -173,7 +173,7 @@ df_dedup = df_sanitized.dropDuplicates()
 # CELL ********************
 
 df_final = (df_dedup.withColumn("trip_dur_minutes", sf.round((sf.col("tpep_dropoff_datetime") - sf.col("tpep_pickup_datetime")).cast("long")/60, 2))
-            .withColumn("date_key", sf.date_format(sf.col("tpep_pickup_datetime"), "yyyyMMdd"))
+            .withColumn("date_key", sf.date_format(sf.col("tpep_pickup_datetime"), "yyyyMMdd").cast(IntegerType()))
             .withColumn("pickup_date", sf.to_date(sf.col("tpep_pickup_datetime")))
             .withColumn("pickup_year", sf.year(sf.col("tpep_pickup_datetime")))
             .withColumn("pickup_hour", sf.hour(sf.col("tpep_pickup_datetime")))

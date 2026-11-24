@@ -49,9 +49,9 @@ df = spark.sql("SELECT * FROM B_Lakehouse.dbo.WB_USGDP_raw")
 # CELL ********************
 
 df = df.select(
-    sf.col("countryiso3code").cast(CharType(3)).alias("country_code"),
+    sf.col("countryiso3code").alias("country_code"),
     sf.col("date").alias("date_year").cast(IntegerType()),
-    sf.col("value").alias("gdp_usd").cast(LongType()),
+    sf.col("value").alias("gdp_usd").cast(DecimalType(20, 2)),
 
     )
 
