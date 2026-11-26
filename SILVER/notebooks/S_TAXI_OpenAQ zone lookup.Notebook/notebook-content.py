@@ -136,7 +136,12 @@ df_final.write.format("delta").mode("overwrite").saveAsTable("S_Lakehouse.NYC_TL
 
 # CELL ********************
 
-df_zone_lookup = spark.read.format("csv").option("header","true").load("Files/NYC_TLC/taxi_zone_lookup.csv").withColumn("LocationID", sf.col("LocationID").cast(IntegerType()))
+df_zone_lookup = (spark.read.format("csv")
+    .option("header","true")
+    .load("Files/NYC_TLC/taxi_zone_lookup.csv")
+    .withColumn("LocationID", sf.col("LocationID").cast(IntegerType()))
+    .dropDuplicates()
+)
 
 # METADATA ********************
 
