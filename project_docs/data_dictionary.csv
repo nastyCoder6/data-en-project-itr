@@ -1,0 +1,40 @@
+table_name,column_name,data_type,is_nullable,is_primary_key,is_foreign_key,description
+DimDate,date_key,int,NO,1,0,"Date identifier in ""YYYYMMDD"" notation."
+DimDate,full_date,date,NO,0,0,"Date in ""YYYY-MM-DD"" format."
+DimDate,year_num,smallint,NO,0,0,"Year - ""yyyy""."
+DimDate,month_num,smallint,NO,0,0,Month number (1-12).
+DimDate,month_day,smallint,NO,0,0,Day of a month (1-31).
+DimDate,month_name,varchar(10),NO,0,0,"Name of a month (ex. ""January"")."
+DimDate,day_name,varchar(10),NO,0,0,"Name of a weekday (ex. ""Monday"")."
+DimDate,day_of_week,smallint,NO,0,0,Positional number of a day during a week starting with Sunday (1-7).
+DimDate,quarter_num,smallint,NO,0,0,Quarter of a year (1-4).
+DimDate,week_of_year,smallint,NO,0,0,Week of a year (1-52).
+DimDate,is_weekend,bit,NO,0,0,Boolean value signaling weekend day.
+DimFx,date_key,int,NO,1,0,"Date identifier in ""YYYYMMDD"" notation."
+DimFx,quote_currency,varchar(3),NO,0,0,"Quoted currency of the exchange (ex. ""USD"")."
+DimFx,base_currency,varchar(3),NO,0,0,"Base currency of the exchange (ex. ""EUR"")."
+DimFx,rate_currency,"decimal(6,4)",NO,0,0,"Exchange rate for a given date - how many units of a quote currency is needed to get 1 unit of a base currency (ex. 1,1775)."
+DimGDP,date_year,int,NO,1,0,"Year - ""yyyy""."
+DimGDP,country_code,varchar(3),NO,0,0,"Country name initialism (ex. ""USA"")."
+DimGDP,gdp_usd,bigint,NO,0,0,Gross Domestic Product given in US dollars.
+DimZone,location_id,int,NO,1,0,Unique identification of the NYC taxi zone.
+DimZone,borough,varchar(30),NO,0,0,NYC borough name.
+DimZone,zone,varchar(80),NO,0,0,NYC zone name.
+DimZone,zone_group,varchar(20),NO,0,0,NYC zone group name.
+FactAirQualityDaily,date_key,int,NO,0,1,"Date identifier in ""YYYYMMDD"" notation."
+FactAirQualityDaily,sensor_location_id,int,NO,0,1,Location identifier for a given air quality sensor.
+FactAirQualityDaily,parameter_name,varchar(25),NO,0,0,"The name of an air quality parameter (ex. ""temperature"")."
+FactAirQualityDaily,units,varchar(20),NO,0,0,"The units that sensor measures parameter in (ex. ""particles/cm³"")."
+FactAirQualityDaily,part_of_day,varchar(15),NO,0,0,"Part of day (ex. ""Morning"")."
+FactAirQualityDaily,read_count,int,NO,0,0,The number of sensor reads during a day.
+FactAirQualityDaily,sum_value,"decimal(15,6)",NO,0,0,Aggregated sum of measured values for a day.
+FactAirQualityDaily,avg_value,"decimal(12,6)",NO,0,0,Average measured value for a day.
+FactAirQualityDaily,min_value,"decimal(12,6)",NO,0,0,Minimum measured value for a day.
+FactAirQualityDaily,max_value,"decimal(12,6)",NO,0,0,Maximum measured value for a day.
+FactTaxiDaily,date_key,int,NO,0,1,Date identifier
+FactTaxiDaily,pickup_location_id,int,NO,0,1,Location identifier for a given taxi trip pickup.
+FactTaxiDaily,passenger_count,int,YES,0,0,Number of passenger during given taxi trip.
+FactTaxiDaily,trip_count,int,NO,0,0,Number of trips during a single day.
+FactTaxiDaily,total_amount,"decimal(10,2)",NO,0,0,Total amount of fares for a taxi trip (USD).
+FactTaxiDaily,part_of_day,varchar(15),NO,0,0,"Part of day (ex. ""Morning"")."
+FactTaxiDaily,trip_distance,"decimal(10,2)",NO,0,0,The distance vehicle traveled during a taxi trip (miles).
